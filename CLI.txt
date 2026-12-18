@@ -1,0 +1,21 @@
+TauArgus.exe batchfile param1 param2 param3
+
+param1 = logfile
+param2 = tempdir
+param3 = batchdatadir
+
+If param1 or param2 is not used, put a "-" to use the defaults
+
+Examples of valid calls:
+
+TauArgus.exe mybatch.arb D:\temp\mylogfile.log C:\temp C:\mydata
+
+TauArgus.exe mybatch.arb - C:\temp C:\mydata
+
+TauArgus.exe mybatch.arb D:\temp\mylogfile.log - C:\mydata
+
+TauArgus.exe mybatch.arb D:\temp\mylogfile.log C:\temp
+
+TauArgus.exe mybatch.arb - - C:\mydata
+
+TauArgus.exe mybatch.arb

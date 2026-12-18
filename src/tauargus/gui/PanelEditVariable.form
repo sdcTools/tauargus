@@ -62,9 +62,9 @@
                       </Group>
                       <EmptySpace max="32767" attributes="0"/>
                       <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                          <Component id="panelMissings" pref="248" max="32767" attributes="0"/>
-                          <Component id="panelStatusIndicator" pref="248" max="32767" attributes="0"/>
-                          <Component id="panelRequestCodes" alignment="0" pref="248" max="32767" attributes="0"/>
+                          <Component id="panelMissings" pref="255" max="32767" attributes="0"/>
+                          <Component id="panelStatusIndicator" pref="255" max="32767" attributes="0"/>
+                          <Component id="panelRequestCodes" alignment="0" pref="255" max="32767" attributes="0"/>
                           <Component id="panelCKM" alignment="0" max="32767" attributes="0"/>
                       </Group>
                   </Group>
@@ -1525,18 +1525,13 @@
                           <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
                       </Group>
                       <Group type="102" alignment="1" attributes="0">
-                          <Group type="103" groupAlignment="1" attributes="0">
-                              <Component id="textFieldPTableSepFileName" min="-2" pref="558" max="-2" attributes="0"/>
-                              <Group type="102" alignment="0" attributes="0">
-                                  <Group type="103" groupAlignment="1" attributes="0">
-                                      <Component id="textFieldPTableContFileName" alignment="0" min="-2" pref="558" max="-2" attributes="0"/>
-                                      <Component id="jLabel2" alignment="0" min="-2" max="-2" attributes="0"/>
-                                      <Component id="textFieldPTableFreqFileName" alignment="0" min="-2" pref="558" max="-2" attributes="0"/>
-                                  </Group>
-                                  <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
-                              </Group>
+                          <Group type="103" groupAlignment="0" attributes="0">
+                              <Component id="textFieldPTableContFileName" alignment="0" min="-2" pref="558" max="-2" attributes="0"/>
+                              <Component id="jLabel2" alignment="0" min="-2" max="-2" attributes="0"/>
+                              <Component id="textFieldPTableFreqFileName" alignment="0" min="-2" pref="558" max="-2" attributes="0"/>
+                              <Component id="textFieldPTableSepFileName" alignment="0" min="-2" pref="558" max="-2" attributes="0"/>
                           </Group>
-                          <EmptySpace max="-2" attributes="0"/>
+                          <EmptySpace max="32767" attributes="0"/>
                           <Group type="103" groupAlignment="0" attributes="0">
                               <Group type="103" alignment="1" groupAlignment="0" max="-2" attributes="0">
                                   <Component id="buttonPTableFreqFileName" min="-2" pref="33" max="-2" attributes="0"/>
