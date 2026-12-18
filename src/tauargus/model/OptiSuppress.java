@@ -616,6 +616,7 @@ public class OptiSuppress {
     }
     
     public static boolean RunModular(TableSet tableSet, final PropertyChangeListener propertyChangeListener) throws ArgusException, FileNotFoundException, IOException{
+    
         boolean Oke; 
         int i, returnValue; 
         String hs, fs1, fs2; 
@@ -782,7 +783,7 @@ public class OptiSuppress {
    
         loadJJParamFromRegistry();
         setJJParamIntauHitas();
-      
+        
         returnValue = TAUHITAS.AHiTaS(Application.getTempFile("NPF.txt"), Application.getTempFile("NFS.txt"), tableSet.maxHitasTime, 
                                         hs, Application.getTempDir()+"/", SOLVERNAME[Application.solverSelected], 
                                         tableSet.singletonSingletonCheck, tableSet.singletonMultipleCheck, tableSet.minFreqCheck);

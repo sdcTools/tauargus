@@ -1401,33 +1401,31 @@ public class PanelTable extends javax.swing.JPanel {
             .addGroup(panelBottomButtonsLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(panelBottomButtonsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(buttonTableSummary, javax.swing.GroupLayout.PREFERRED_SIZE, 108, Short.MAX_VALUE)
+                    .addComponent(buttonTableSummary, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(buttonSelectView, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(panelBottomButtonsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(panelBottomButtonsLayout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(LabelNrOfHorLevels)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(comboBoxNrOfHorLevels, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelBottomButtonsLayout.createSequentialGroup()
-                        .addGap(7, 7, 7)
                         .addComponent(LabelNrOfVertLevels)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(comboBoxNrOfVertLevels, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED))
+                    .addGroup(panelBottomButtonsLayout.createSequentialGroup()
+                        .addComponent(LabelNrOfHorLevels)
+                        .addGap(9, 9, 9)))
+                .addGroup(panelBottomButtonsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                    .addComponent(comboBoxNrOfHorLevels, 0, 1, Short.MAX_VALUE)
+                    .addComponent(comboBoxNrOfVertLevels, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(12, 12, 12)
                 .addGroup(panelBottomButtonsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(panelBottomButtonsLayout.createSequentialGroup()
                         .addComponent(labelDecimals)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(comboBoxDecimals, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(panelBottomButtonsLayout.createSequentialGroup()
-                        .addGap(10, 10, 10)
-                        .addComponent(checkBoxThousandSeparator)))
-                .addGap(30, 30, 30)
+                    .addComponent(checkBoxThousandSeparator))
+                .addGap(18, 18, 18)
                 .addGroup(panelBottomButtonsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(checkBoxColoredView)
                     .addComponent(checkBoxOutputView))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(9, Short.MAX_VALUE))
         );
         panelBottomButtonsLayout.setVerticalGroup(
             panelBottomButtonsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1832,13 +1830,14 @@ public class PanelTable extends javax.swing.JPanel {
         worker.execute();
     }//GEN-LAST:event_buttonAuditActionPerformed
 
-    private void buttonUndoSuppressActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buttonUndoSuppressActionPerformed
+    private void buttonUndoSuppressActionPerformed(java.awt.event.ActionEvent evt) {
         TableService.undoSuppress(tableSet.index);
+        ((javax.swing.table.AbstractTableModel)table.getModel()).fireTableDataChanged();
         updateSuppressButtons();
         SystemUtils.writeLogbook("Protection for table: " + tableSet.toString() +  " has been removed");
         ((AbstractTableModel)table.getModel()).fireTableDataChanged();
         TableColumnResizer.adjustColumnPreferredWidths(table, true);
-    }//GEN-LAST:event_buttonUndoSuppressActionPerformed
+    }
 
     private void buttonSuppressActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buttonSuppressActionPerformed
         JFrame parentFrame = getParentFrame();

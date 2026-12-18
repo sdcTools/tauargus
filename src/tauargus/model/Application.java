@@ -67,10 +67,9 @@ public class Application {
 
     // for interfacing with C++ dll
     static {
-//        System.loadLibrary("TauHitas");           
-        System.loadLibrary("TauRounder");
+        System.loadLibrary("TauArgusJava");
         System.loadLibrary("TauHitas");
-        System.loadLibrary("TauArgusJava");                
+        System.loadLibrary("TauRounder");
  }
     private static TauArgus tauArgus = new TauArgus();
     private static HiTaSCtrl tauHitas = new HiTaSCtrl();
@@ -143,7 +142,7 @@ public class Application {
     static{
         try{
             //ClassPathHack.addFile(getSpssVersion() + "\\spssjavaplugin.jar");
-            ClassPathHack.loadLibrary(new File(getSpssVersion() + "\\spssjavaplugin.jar"));
+            //ClassPathHack.loadLibrary(new File(getSpssVersion() + "\\spssjavaplugin.jar"));
         }//catch (IOException ex){System.out.print(ex.toString());}
         catch (Exception ex){System.out.print(ex.toString());}
     }

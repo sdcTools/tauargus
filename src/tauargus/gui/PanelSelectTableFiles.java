@@ -37,15 +37,16 @@ public class PanelSelectTableFiles extends javax.swing.JPanel {
     public PanelSelectTableFiles(boolean isMetaDataOptional) {
         initComponents();
         if (isMetaDataOptional) {
-            labelTableMetadata.setText("Table Metadata (optional):");
+            labelTableMetadata.setText("Metadata (optional):");
             textInfo.setRows(4);
         }
         else {
-            labelTableMetadata.setText("Table Metadata:");
+            labelTableMetadata.setText("Metadata:");
             textInfo.setRows(1);
+            jScrollPane1.setVisible(false);
         }
-          textInfo.setVisible(false);
-          showInfo = isMetaDataOptional;
+        textInfo.setVisible(false);
+        showInfo = isMetaDataOptional;
     }
 
     public PanelSelectTableFiles() {
@@ -97,7 +98,7 @@ public class PanelSelectTableFiles extends javax.swing.JPanel {
         });
 
         labelTableMetadata.setLabelFor(textFieldTableMetadata);
-        labelTableMetadata.setText("Table Metadata (optional): ");
+        labelTableMetadata.setText("Metadata (optional): ");
 
         buttonTableMetadata.setText("...");
         buttonTableMetadata.addActionListener(new java.awt.event.ActionListener() {
@@ -112,7 +113,7 @@ public class PanelSelectTableFiles extends javax.swing.JPanel {
         textInfo.setForeground(new java.awt.Color(0, 0, 255));
         textInfo.setLineWrap(true);
         textInfo.setRows(4);
-        textInfo.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        textInfo.setBorder(null);
         textInfo.setOpaque(false);
         jScrollPane1.setViewportView(textInfo);
 
@@ -126,16 +127,13 @@ public class PanelSelectTableFiles extends javax.swing.JPanel {
                     .addComponent(labelTableData, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(textFieldTableData, javax.swing.GroupLayout.DEFAULT_SIZE, 416, Short.MAX_VALUE)
+                    .addComponent(textFieldTableData)
                     .addComponent(textFieldTableMetadata))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(buttonTableData, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(buttonTableMetadata, javax.swing.GroupLayout.PREFERRED_SIZE, 1, Short.MAX_VALUE)))
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 438, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(buttonTableData, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(buttonTableMetadata, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)))
+            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 531, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -150,8 +148,8 @@ public class PanelSelectTableFiles extends javax.swing.JPanel {
                     .addComponent(labelTableMetadata)
                     .addComponent(textFieldTableMetadata, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(buttonTableMetadata))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents

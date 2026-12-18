@@ -70,17 +70,18 @@ public class DialogWriteBatchFile extends DialogBase {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Write a ARGUS batch file");
+        setResizable(false);
 
-        JLableText.setText("Create a batch file");
+        JLableText.setText("Batch Filename:");
 
-        textBatchFileName.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                textBatchFileNameActionPerformed(evt);
-            }
-        });
         textBatchFileName.addFocusListener(new java.awt.event.FocusAdapter() {
             public void focusLost(java.awt.event.FocusEvent evt) {
                 textBatchFileNameFocusLost(evt);
+            }
+        });
+        textBatchFileName.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                textBatchFileNameActionPerformed(evt);
             }
         });
         textBatchFileName.addPropertyChangeListener(new java.beans.PropertyChangeListener() {
@@ -96,7 +97,7 @@ public class DialogWriteBatchFile extends DialogBase {
             }
         });
 
-        jButtonWriteBatch.setText("Write batch file");
+        jButtonWriteBatch.setText("Write");
         jButtonWriteBatch.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButtonWriteBatchActionPerformed(evt);
@@ -110,7 +111,7 @@ public class DialogWriteBatchFile extends DialogBase {
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(44, 44, 44)
+                        .addGap(14, 14, 14)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(JLableText, javax.swing.GroupLayout.PREFERRED_SIZE, 155, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(layout.createSequentialGroup()
@@ -118,22 +119,22 @@ public class DialogWriteBatchFile extends DialogBase {
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(jButtonSearchBatchFile, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE))))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(161, 161, 161)
+                        .addGap(124, 124, 124)
                         .addComponent(jButtonWriteBatch)))
-                .addContainerGap(69, Short.MAX_VALUE))
+                .addGap(14, 14, 14))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(28, 28, 28)
+                .addGap(14, 14, 14)
                 .addComponent(JLableText)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(textBatchFileName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jButtonSearchBatchFile))
-                .addGap(28, 28, 28)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jButtonWriteBatch)
-                .addContainerGap(45, Short.MAX_VALUE))
+                .addGap(14, 14, 14))
         );
 
         pack();
